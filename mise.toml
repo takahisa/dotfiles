@@ -27,6 +27,15 @@
 "brew:fd" = "latest"
 "brew:ripgrep" = "latest"
 
+# Homebrew disabled the cask, because the app is not notarized by Apple.
+# To update it, change version and sha256.
+[bootstrap.packages."macos-app:alacritty"]
+version = "0.17.0"
+url = "https://github.com/alacritty/alacritty/releases/download/v{{version}}/Alacritty-v{{version}}.dmg"
+sha256 = "ad8d7de35fb38e43184776cac6dfee05ca325caa0b6639a06a55e54e4b026620"
+artifact = "Alacritty.app"
+os = "macos"
+
 [dotfiles]
 "~/.config" = { source = "config", mode = "symlink-each" }
 "~/.bash_profile" = "config/bash/.bash_profile"
