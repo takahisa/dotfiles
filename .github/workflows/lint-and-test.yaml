@@ -66,3 +66,15 @@ jobs:
         with:
           paths: ${{ runner.temp }}/report.xml
           show: all
+
+  # Combine the results into one job, so that branch protection needs only this check.
+  lint-and-test:
+    needs: [lint, test]
+    # GitHub accepts a skipped job as a passed check, so always run this job.
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: jq --exit-status 'all(.[]; .result == "success")' <<<"${NEEDS}"
+        env:
+          NEEDS: ${{ toJSON(needs) }}
