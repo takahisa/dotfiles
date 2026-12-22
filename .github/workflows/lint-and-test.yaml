@@ -55,14 +55,6 @@ jobs:
             ~/go/pkg/mod
           key: go-${{ matrix.platform }}-${{ hashFiles('config/mise/config.toml') }}
           restore-keys: go-${{ matrix.platform }}-
-      # Installing Emacs packages takes most of the test time.
-      # Do not use restore-keys, so that a change in init.el tests a clean installation.
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.config/emacs/elpa
-            ~/.config/emacs/tree-sitter
-          key: emacs-${{ matrix.platform }}-${{ hashFiles('config/emacs/*.el') }}
       # Runners already have files such as ~/.bashrc, so overwrite them.
       - run: mise bootstrap --yes --force-dotfiles
       - run: mise install

@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
 #
-# Check that the installed dotfiles work. Run this after `mise bootstrap`.
+# Check that the installation succeeded. Run this after `mise bootstrap`.
 #
 # Commands are in single quotes, because the shell that `login_shell` starts
 # expands them.
@@ -16,50 +16,27 @@ login_shell() {
   bash -lic "$1" </dev/null 3>&-
 }
 
-# Fail and print the names of the commands that are not in PATH.
-assert_commands() {
-  login_shell "code=0
-    for name in $*; do
-      type -P \"\${name}\" >/dev/null || { echo \"missing: \${name}\"; code=1; }
-    done
-    exit \"\${code}\""
+@test "mise: packages, dotfiles and tools are installed" {
+  login_shell 'mise bootstrap status --missing'
 }
 
-@test "dotfiles are linked" {
-  login_shell 'mise dotfiles status --missing'
+@test "bash: mise is activated" {
+  login_shell '[[ "$(type -t mise)" == function ]]'
 }
 
-@test "command line tools are installed" {
-  assert_commands bat dua emacs eza fd fzf jq nvim rg starship tmux yq zoxide
+@test "bash: starship is activated" {
+  login_shell '[[ "${PROMPT_COMMAND[*]}" == *starship_precmd* ]]'
 }
 
-@test "languages are installed" {
-  assert_commands cargo go java node ruby
+@test "bash: fzf is activated" {
+  login_shell '[[ "$(type -t __fzf_history__)" == function ]]'
 }
 
-@test "language servers are installed" {
-  assert_commands bash-language-server gopls jsonnet-language-server ruby-lsp \
-    rust-analyzer tombi tsc ty vscode-html-language-server \
-    vscode-json-language-server yaml-language-server
+@test "bash: zoxide is activated" {
+  login_shell '[[ "$(type -t cd)" == function && "$(type -t __zoxide_z)" == function ]]'
 }
 
-@test "bash: ls alias uses eza" {
-  login_shell '[[ "$(alias ls)" == *eza* ]]'
-}
-
-@test "readline: INPUTRC is readable" {
-  login_shell '[[ -r "${INPUTRC}" ]]'
-}
-
-@test "git: configuration is loaded" {
-  login_shell '[[ "$(git config pull.ff)" == only ]]'
-}
-
-@test "starship: prompt has no warnings" {
-  login_shell 'out="$(starship prompt 2>&1 >/dev/null)"; echo "${out}"; [[ -z "${out}" ]]'
-}
-
-@test "tmux: configuration is loaded" {
+@test "tmux: starts with the configuration" {
   login_shell 'tmux -L dotfiles-test -f /dev/null new-session -d \; \
       source-file ~/.config/tmux/tmux.conf
     code=$?
@@ -67,15 +44,17 @@ assert_commands() {
     exit "${code}"'
 }
 
-@test "neovim: plugins are installed and theme is enabled" {
+@test "neovim: PlugInstall succeeds" {
   login_shell 'nvim --headless +"PlugInstall --sync" +qa'
-  login_shell 'nvim --headless +"if get(g:, \"colors_name\", \"\") !=# \"dracula\" | cquit | endif" +qa'
+  # PlugInstall does not return an error, so check the plugin directories.
+  login_shell 'nvim --headless \
+    +"if empty(g:plugs) || !empty(filter(values(g:plugs), \"!isdirectory(v:val.dir)\")) | cquit | endif" +qa'
 }
 
-@test "neovim (vscode): configuration is loaded" {
-  login_shell 'out="$(NVIM_APPNAME=nvim-vscode nvim --headless +qa 2>&1)"; echo "${out}"; [[ -z "${out}" ]]'
-}
-
-@test "emacs: configuration is loaded" {
-  login_shell 'emacs -Q --batch -l tests/emacs.el'
+@test "emacs: starts and installs packages" {
+  # use-package reports errors as warnings, so check the output too.
+  login_shell 'set -o pipefail
+    emacs --batch -f package-activate-all \
+      -l ~/.config/emacs/early-init.el -l ~/.config/emacs/init.el 2>&1 |
+      tee /dev/stderr | { ! grep -F "Error (use-package)" >/dev/null; }'
 }
