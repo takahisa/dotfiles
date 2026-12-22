@@ -34,5 +34,6 @@
 
 # Tools for developing this repository
 [tools]
+"aqua:bats-core/bats-core" = "latest"
 "aqua:koalaman/shellcheck" = "latest"
 "aqua:rhysd/actionlint" = "latest"

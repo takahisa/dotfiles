@@ -31,4 +31,4 @@ jobs:
       # Runners already have files such as ~/.bashrc, so overwrite them.
       - run: mise bootstrap --yes --force-dotfiles
       - run: mise install
-      - run: tests/test.sh
+      - run: mise exec -- bats tests
