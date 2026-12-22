@@ -1,0 +1,25 @@
+# The type of each file. Many dotfiles have no extension or shebang, so tools
+# read the types from here. For example, list the shell scripts:
+#
+#   git ls-files ':(attr:filetype=shell)'
+#
+# Lint fails if a file has no type.
+
+*.bats                     filetype=shell
+*.el                       filetype=emacs-lisp
+*.md                       filetype=markdown
+*.sh                       filetype=shell
+*.toml                     filetype=toml
+*.vim                      filetype=vim
+*.yaml                     filetype=yaml
+
+.gitattributes             filetype=gitattributes
+.gitignore                 filetype=gitignore
+
+/config/bash/.bash_profile filetype=shell
+/config/bash/.bashrc       filetype=shell
+/config/git/config         filetype=gitconfig
+/config/git/ignore         filetype=gitignore
+/config/readline/inputrc   filetype=readline
+/config/tmux/tmux.conf     filetype=tmux
+/config/vim/vimrc          filetype=vim

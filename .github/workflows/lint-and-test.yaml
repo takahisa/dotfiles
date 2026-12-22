@@ -19,7 +19,14 @@ jobs:
           persist-credentials: false
       # Install the tools in mise.toml
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-      - run: shellcheck config/bash/.bash_profile config/bash/.bashrc config/tmux/claude-tmux.sh tests/dotfiles.bats
+      - name: Check that all files have a type in .gitattributes
+        run: |
+          files="$(git ls-files ':(attr:!filetype)')"
+          if [[ -n "${files}" ]]; then
+            echo "::error::Set filetype in .gitattributes: ${files//$'\n'/ }"
+            exit 1
+          fi
+      - run: git ls-files -z ':(attr:filetype=shell)' | xargs -0 shellcheck
       - run: actionlint
 
   test:

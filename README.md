@@ -54,10 +54,12 @@ mise dotfiles diff
 mise dotfiles apply
 ```
 
+When you add a file, set its type in [.gitattributes](.gitattributes). The checks use it to find the files.
+
 Check the shell scripts with [ShellCheck](https://www.shellcheck.net/), and the GitHub Actions workflows with [actionlint](https://github.com/rhysd/actionlint):
 
 ```sh
-shellcheck config/bash/.bash_profile config/bash/.bashrc config/tmux/claude-tmux.sh tests/dotfiles.bats
+git ls-files -z ':(attr:filetype=shell)' | xargs -0 shellcheck
 actionlint
 ```
 
