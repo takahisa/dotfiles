@@ -1,0 +1,122 @@
+" Do not create swap and backup files.
+set nobackup
+set noswapfile
+
+if has('nvim')
+    " Save undo history and shada under XDG_STATE_HOME
+    set undofile
+else
+    " Do not create undo files and .viminfo
+    set noundofile
+    set viminfo=
+endif
+
+" Do not display the splash screen on startup
+set shortmess+=I
+
+" Do not use mouse
+set mouse=
+
+" Show the line numbers
+set number
+" Show the cursor positions at the bottom of screen
+set ruler
+" Always show the status line
+set laststatus=2
+" Always show the message window with 2 lines in height
+set cmdheight=2
+
+" Highlight the current line
+set cursorline
+" Highlight the parenthesis
+set showmatch matchtime=1
+
+" Increase command history retention limit
+set history=10000
+" Enable auto-completion for command line
+set wildoptions=pum,fuzzy
+set wildmode=noselect:lastused,full
+
+" Replace TAB to whitespaces
+set expandtab
+" Enable backspace in insert mode
+set backspace=eol,start,indent
+set whichwrap+=<,>,h,l
+
+" Set locale to en_US
+silent! language en_US.UTF-8
+
+" Enable syntax highlighting
+syntax on
+" Enable automatic file type detection
+filetype plugin indent on
+
+" Enable case-insentive search
+set ignorecase
+set smartcase
+" Enable incremental search
+set incsearch
+" Highlight search results
+set hlsearch
+nnoremap <Esc><Esc> :nohlsearch<CR><Esc>
+" When the search reaches the end, search again from the beginning
+set wrapscan
+
+" Key bindings
+let mapleader = "\<Space>"
+nnoremap <Leader>r :source $MYVIMRC <CR>
+
+nnoremap <Leader>v :vs<CR>
+nnoremap <Leader>h :sp<CR>
+
+nnoremap [b :bprev<CR>
+nnoremap ]b :bnext<CR>
+
+" Install: junegunn/vim-plug
+let g:vimplug_version = '0.15.0'
+let g:vimplug_cache = empty($XDG_CACHE_HOME) ? expand('~/.cache') : $XDG_CACHE_HOME
+let g:vimplug_path = g:vimplug_cache . '/vim-plug/' . g:vimplug_version . '/plug.vim'
+let g:vimplug_data = g:vimplug_cache . '/vim-plug/plugged'
+
+if empty(glob(g:vimplug_path))
+    execute 'silent !curl -sSfLo ' . shellescape(g:vimplug_path) . ' --create-dirs
+        \ https://raw.githubusercontent.com/junegunn/vim-plug/' . g:vimplug_version . '/plug.vim'
+    execute 'source ' . g:vimplug_path
+    autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+else
+    execute 'source ' . g:vimplug_path
+endif
+
+" Plugin: junegunn/vim-plug
+call plug#begin(g:vimplug_data)
+    Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+    Plug 'junegunn/fzf.vim'
+
+    Plug 'dracula/vim', { 'as': 'dracula' }
+    Plug 'vim-airline/vim-airline'
+    Plug 'vim-airline/vim-airline-themes'
+call plug#end()
+
+" Enable built-in editorconfig support
+if !has('nvim')
+    packadd! editorconfig
+endif
+
+" Set colorscheme 'dracula'
+set termguicolors
+let g:dracula_colorterm = 0
+let g:dracula_italic = 0
+silent! colorscheme dracula
+
+" Plugin: vim-airline/vim-airline
+" Plugin: vim-airline/vim-airline-theme
+let g:airline_theme = 'dracula'
+let g:airline#extensions#tabline#enabled = 1
+let g:airline#extensions#default#layout = [[ 'a', 'b', 'c'], ['y', 'z']]
+
+" Plugin: junegunn/fzf
+" Plugin: junegunn/fzf.vim
+let g:fzf_command_prefix = 'Fzf'
+let g:fzf_layout = {'window': { 'width': 1.0, 'height': 0.3,'yoffset':1.0,'xoffset': 0.0, 'border': 'sharp' } }
+let g:fzf_preview_window = []
+nnoremap <silent> <Leader>e :FzfFiles <CR>

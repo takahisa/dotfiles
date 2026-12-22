@@ -1,0 +1,33 @@
+[user]
+    useConfigOnly = true
+
+[init]
+    defaultBranch = main
+
+[pull]
+    ff = only
+
+[push]
+    default = upstream
+    autoSetupRemote = true
+
+[rebase]
+    autoSquash = true
+
+[merge]
+    ff = false
+
+[alias]
+    cc = "!git push -u origin $(git rev-parse --abbrev-ref HEAD)"
+    co = checkout
+    cb = checkout -b
+
+    cp = cherry-pick
+    br = branch
+
+    now = "!git commit -m \"$(date '+%Y/%m/%d %H:%M:%S')\""
+    amend = commit --amend
+    fixup = commit --fixup
+
+[include]
+    path = config.local

@@ -1,0 +1,64 @@
+format = """
+$status\
+$username\
+[❯](fg:current_line bg:comment)\
+$hostname\
+[❯](fg:current_line bg:comment)\
+$directory\
+$git_branch\
+$git_status\
+[](fg:prev_bg)\
+[ ](none)"""
+
+add_newline = false
+
+palette = "dracula"
+
+[palettes.dracula]
+background = "#282a36"
+current_line = "#44475a"
+foreground = "#f8f8f2"
+comment = "#6272a4"
+cyan = "#8be9fd"
+green = "#50fa7b"
+orange = "#ffb86c"
+pink = "#ff79c6"
+purple = "#bd93f9"
+red = "#ff5555"
+yellow = "#f1fa8c"
+
+[username]
+show_always = true
+style_user = "fg:foreground bg:comment"
+style_root = "fg:foreground bg:comment"
+format = '[ $user ]($style)'
+disabled = false
+
+[hostname]
+style   = "fg:foreground bg:comment"
+format  = "[ $hostname ]($style)"
+ssh_only = false
+
+[directory]
+style = "fg:foreground bg:comment"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo  = false
+
+[git_branch]
+symbol = ""
+style  = "fg:current_line bg:yellow"
+format = '[](fg:comment bg:yellow)[ $symbol $branch ]($style)'
+
+[git_status]
+style  = "fg:current_line bg:yellow"
+format = '[($all_status$ahead_behind )]($style)'
+
+[status]
+disabled = false
+symbol = "●"
+success_symbol = "●"
+success_style = "fg:current_line bg:comment"
+failure_style = "fg:red bg:comment"
+format = '[ $symbol]($style)'

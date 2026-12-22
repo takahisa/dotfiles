@@ -1,0 +1,7 @@
+$include /etc/inputrc
+
+# Disable bell
+set bell-style none
+
+# Disable trailing slash completions
+set mark-directories Off

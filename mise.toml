@@ -1,0 +1,37 @@
+[bootstrap.packages]
+"brew-cask:font-udev-gothic" = "latest"
+"brew-cask:font-udev-gothic-nf" = "latest"
+
+"brew:coreutils" = "latest"
+"brew:moreutils" = "latest"
+"brew:diffutils" = "latest"
+"brew:findutils" = "latest"
+"brew:readline" = "latest"
+"brew:grep" = "latest"
+"brew:tree" = "latest"
+"brew:less" = "latest"
+"brew:curl" = "latest"
+"brew:wget" = "latest"
+"brew:make" = "latest"
+"brew:tmux" = "latest"
+"brew:emacs" = "latest"
+"brew:neovim" = "latest"
+"brew:jq" = "latest"
+"brew:yq" = "latest"
+"brew:fzf" = "latest"
+"brew:starship" = "latest"
+"brew:zoxide" = "latest"
+"brew:eza" = "latest"
+"brew:bat" = "latest"
+"brew:dua-cli" = "latest"
+"brew:fd" = "latest"
+"brew:ripgrep" = "latest"
+
+[dotfiles]
+"~/.config" = { source = "config", mode = "symlink-each" }
+"~/.bash_profile" = "config/bash/.bash_profile"
+"~/.bashrc" = "config/bash/.bashrc"
+
+# Tools for developing this repository
+[tools]
+"aqua:koalaman/shellcheck" = "latest"

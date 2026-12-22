@@ -1,0 +1,23 @@
+[tools]
+node = "lts"
+java = "lts"
+rust = { version = "latest", components = "rust-analyzer" }
+go   = "1.27.5"
+ruby = "latest"
+
+# Language servers for Emacs (eglot)
+"aqua:astral-sh/ty" = "latest"
+"aqua:grafana/jsonnet-language-server" = "latest"
+"aqua:tombi-toml/tombi" = "latest"
+"gem:ruby-lsp" = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
+"npm:bash-language-server" = "latest"
+"npm:typescript" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
+"npm:yaml-language-server" = "latest"
+
+[env]
+# https://starship.rs/config/#config-file-location
+STARSHIP_CONFIG = "{{ xdg_config_home }}/starship/starship.toml"
+# https://www.gnu.org/software/bash/manual/html_node/Readline-Init-File.html
+INPUTRC = "{{ xdg_config_home }}/readline/inputrc"

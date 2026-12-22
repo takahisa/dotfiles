@@ -1,0 +1,65 @@
+dotfiles
+====
+
+## What's Inside
+
+This dotfiles repository includes configurations for:
+
+- bash (login shell)
+- readline
+- git
+- tmux
+- starship
+- emacs
+- vim / neovim (including VSCode Neovim)
+- alacritty
+- mise (languages and language servers)
+
+It uses the [dracula theme](https://draculatheme.com/) for a unified dark mode experience.
+
+## Installation
+
+You need [Homebrew](https://brew.sh/) and [mise](https://mise.jdx.dev/).
+
+1. Clone this repository:
+
+```sh
+mkdir -p ~/workspace
+git clone https://github.com/takahisa/dotfiles ~/workspace/dotfiles
+```
+
+2. Run the installation:
+
+```sh
+cd ~/workspace/dotfiles
+mise trust
+mise bootstrap
+```
+
+The installation process will:
+
+- Install the Homebrew formulae and casks defined in [mise.toml](mise.toml).
+- Create symbolic links to the configuration files under the home directory.
+- Install development tools.
+
+See [INSTALL.md](INSTALL.md) for more details.
+
+## Development
+
+Files under the home directory are symbolic links to this repository, so your edits are used directly.
+When you add or remove a file in `config/`, update the links:
+
+```sh
+mise dotfiles diff
+mise dotfiles apply
+```
+
+Check the shell scripts with [ShellCheck](https://www.shellcheck.net/):
+
+```sh
+shellcheck config/bash/.bash_profile config/bash/.bashrc config/tmux/claude-tmux.sh
+```
+
+## License
+
+[MIT License](LICENSE.md)

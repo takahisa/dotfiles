@@ -1,0 +1,13 @@
+# Local settings, which can contain private information
+# (e.g. .bashrc.local, config.local, mise.local.toml)
+*.local
+*.local.*
+
+# macOS
+.DS_Store
+
+# Emacs
+*~
+\#*\#
+.\#*
+*.elc
