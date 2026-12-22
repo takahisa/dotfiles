@@ -37,3 +37,37 @@
 "aqua:bats-core/bats-core" = "latest"
 "aqua:koalaman/shellcheck" = "latest"
 "aqua:rhysd/actionlint" = "latest"
+
+[tasks.diff]
+description = "Show what apply would change"
+run = "mise dotfiles diff"
+
+[tasks.apply]
+description = "Update the links to the files in config/"
+run = "mise dotfiles apply"
+
+[tasks.lint]
+description = "Run all lint tasks"
+depends = ["lint:*"]
+
+[tasks."lint:filetype"]
+description = "Check that all files have a type in .gitattributes"
+run = """
+files="$(git ls-files ':(attr:!filetype)')"
+if [ -n "${files}" ]; then
+  printf 'Set filetype in .gitattributes:\\n%s\\n' "${files}" >&2
+  exit 1
+fi
+"""
+
+[tasks."lint:shellcheck"]
+description = "Check the shell scripts with ShellCheck"
+run = "git ls-files -z ':(attr:filetype=shell)' | xargs -0 shellcheck"
+
+[tasks."lint:actionlint"]
+description = "Check the GitHub Actions workflows with actionlint"
+run = "actionlint"
+
+[tasks.test]
+description = "Test the installed dotfiles with Bats"
+run = "bats tests"

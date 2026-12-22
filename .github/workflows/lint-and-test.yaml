@@ -19,15 +19,7 @@ jobs:
           persist-credentials: false
       # Install the tools in mise.toml
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-      - name: Check that all files have a type in .gitattributes
-        run: |
-          files="$(git ls-files ':(attr:!filetype)')"
-          if [[ -n "${files}" ]]; then
-            echo "::error::Set filetype in .gitattributes: ${files//$'\n'/ }"
-            exit 1
-          fi
-      - run: git ls-files -z ':(attr:filetype=shell)' | xargs -0 shellcheck
-      - run: actionlint
+      - run: mise run lint
 
   test:
     name: test (${{ matrix.platform }})
@@ -66,7 +58,7 @@ jobs:
       - run: mise bootstrap --yes --force-dotfiles
       - run: mise install
       - id: bats
-        run: mise exec -- bats --report-formatter junit --output "${RUNNER_TEMP}" tests
+        run: mise run test --report-formatter junit --output "${RUNNER_TEMP}"
       # Show the results in the job summary, also when a test failed.
       - uses: test-summary/action@37b508cfee6d4d080eedd00b5bb240a6a784a6a5 # v2.6
         if: ${{ !cancelled() && steps.bats.outcome != 'skipped' }}
