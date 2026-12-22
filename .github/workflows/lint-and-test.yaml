@@ -19,6 +19,8 @@ jobs:
           persist-credentials: false
       # Install the tools in mise.toml
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      # Emacs checks the format of the Emacs Lisp files.
+      - run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends emacs-nox
       - run: mise run lint
 
   test:

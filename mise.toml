@@ -44,8 +44,11 @@ os = "macos"
 # Tools for developing this repository
 [tools]
 "aqua:bats-core/bats-core" = "latest"
+"aqua:google/yamlfmt" = "latest"
 "aqua:koalaman/shellcheck" = "latest"
+"aqua:neovim/neovim" = "latest"
 "aqua:rhysd/actionlint" = "latest"
+"aqua:tombi-toml/tombi" = "latest"
 
 [tasks.diff]
 description = "Show what apply would change"
@@ -76,6 +79,62 @@ run = "git ls-files -z ':(attr:filetype=shell)' | xargs -0 shellcheck"
 [tasks."lint:actionlint"]
 description = "Check the GitHub Actions workflows with actionlint"
 run = "actionlint"
+
+[tasks."lint:toml"]
+description = "Check the format of the TOML files with Tombi"
+run = "git ls-files -z ':(attr:filetype=toml)' | xargs -0 tombi format --offline --no-cache --check"
+
+[tasks."lint:yaml"]
+description = "Check the format of the YAML files with yamlfmt"
+run = "git ls-files -z ':(attr:filetype=yaml)' | xargs -0 yamlfmt -formatter retain_line_breaks_single=true -lint"
+
+[tasks."lint:json"]
+description = "Check the format of the JSON files with jq"
+run = """
+git ls-files ':(attr:filetype=json)' | {
+  status=0
+  while IFS= read -r file; do
+    jq . "${file}" | diff -u "${file}" - || status=1
+  done
+  exit "${status}"
+}
+"""
+
+[tasks."lint:elisp"]
+description = "Check the format of the Emacs Lisp files with Emacs"
+run = "git ls-files -z ':(attr:filetype=emacs-lisp)' | xargs -0 emacs -Q --batch --load scripts/format-elisp.el check"
+
+[tasks."lint:vim"]
+description = "Check the format of the Vim script files with Neovim"
+run = "git ls-files -z ':(attr:filetype=vim)' | xargs -0 nvim --clean -l scripts/format-vim.lua check"
+
+[tasks.format]
+description = "Run all format tasks"
+depends = ["format:*"]
+
+[tasks."format:toml"]
+description = "Format the TOML files with Tombi"
+run = "git ls-files -z ':(attr:filetype=toml)' | xargs -0 tombi format --offline --no-cache"
+
+[tasks."format:yaml"]
+description = "Format the YAML files with yamlfmt"
+run = "git ls-files -z ':(attr:filetype=yaml)' | xargs -0 yamlfmt -formatter retain_line_breaks_single=true"
+
+[tasks."format:json"]
+description = "Format the JSON files with jq"
+run = """
+git ls-files ':(attr:filetype=json)' | while IFS= read -r file; do
+  formatted="$(jq . "${file}")" && printf '%s\\n' "${formatted}" >"${file}"
+done
+"""
+
+[tasks."format:elisp"]
+description = "Format the Emacs Lisp files with Emacs"
+run = "git ls-files -z ':(attr:filetype=emacs-lisp)' | xargs -0 emacs -Q --batch --load scripts/format-elisp.el"
+
+[tasks."format:vim"]
+description = "Format the Vim script files with Neovim"
+run = "git ls-files -z ':(attr:filetype=vim)' | xargs -0 nvim --clean -l scripts/format-vim.lua"
 
 [tasks.test]
 description = "Test the installed dotfiles with Bats"

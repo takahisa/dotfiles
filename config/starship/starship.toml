@@ -31,12 +31,12 @@ yellow = "#f1fa8c"
 show_always = true
 style_user = "fg:foreground bg:comment"
 style_root = "fg:foreground bg:comment"
-format = '[ $user ]($style)'
+format = "[ $user ]($style)"
 disabled = false
 
 [hostname]
-style   = "fg:foreground bg:comment"
-format  = "[ $hostname ]($style)"
+style = "fg:foreground bg:comment"
+format = "[ $hostname ]($style)"
 ssh_only = false
 
 [directory]
@@ -44,16 +44,16 @@ style = "fg:foreground bg:comment"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
-truncate_to_repo  = false
+truncate_to_repo = false
 
 [git_branch]
 symbol = ""
-style  = "fg:current_line bg:yellow"
-format = '[](fg:comment bg:yellow)[ $symbol $branch ]($style)'
+style = "fg:current_line bg:yellow"
+format = "[](fg:comment bg:yellow)[ $symbol $branch ]($style)"
 
 [git_status]
-style  = "fg:current_line bg:yellow"
-format = '[($all_status$ahead_behind )]($style)'
+style = "fg:current_line bg:yellow"
+format = "[($all_status$ahead_behind )]($style)"
 
 [status]
 disabled = false
@@ -61,4 +61,4 @@ symbol = "●"
 success_symbol = "●"
 success_style = "fg:current_line bg:comment"
 failure_style = "fg:red bg:comment"
-format = '[ $symbol]($style)'
+format = "[ $symbol]($style)"

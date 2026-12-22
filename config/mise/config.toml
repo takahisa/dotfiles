@@ -2,7 +2,7 @@
 node = "lts"
 java = "lts"
 rust = { version = "latest", components = "rust-analyzer" }
-go   = "1.27.5"
+go = "1.27.5"
 ruby = "latest"
 
 # Language servers for Emacs (eglot)
