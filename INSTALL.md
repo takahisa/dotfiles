@@ -28,6 +28,16 @@ Getting Started
   - mise can install formulae without Homebrew, but `.bash_profile` needs the `brew` command to set `PATH`.
 - [mise](https://mise.jdx.dev/getting-started.html)
 
+On Ubuntu, install these packages before Homebrew:
+
+```sh
+sudo apt-get update
+sudo apt-get install build-essential ca-certificates curl file git procps
+```
+
+> [!NOTE]
+> Homebrew needs these packages. Node.js also needs `libatomic1`, which `build-essential` installs.
+
 ## Installation
 
 1. Clone this repository:
@@ -73,6 +83,7 @@ This makes sure that the languages and language servers in [config/mise/config.t
 
 If a configuration file already exists, mise stops and does not overwrite it.
 Back up the files in the error message, move them away, and run `mise bootstrap` again.
+For example, Ubuntu creates `~/.bashrc` for new users.
 
 > [!WARNING]
 > `mise bootstrap --force-dotfiles` overwrites existing files.
