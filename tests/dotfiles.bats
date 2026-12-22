@@ -58,3 +58,17 @@ login_shell() {
       -l ~/.config/emacs/early-init.el -l ~/.config/emacs/init.el 2>&1 |
       tee /dev/stderr | { ! grep -F "Error (use-package)" >/dev/null; }'
 }
+
+# The indentation depends on the editor version, so these checks use the
+# installed editors and are not lint tasks.
+@test "emacs: Emacs Lisp files are formatted" {
+  login_shell 'set -o pipefail
+    git ls-files -z ":(attr:filetype=emacs-lisp)" |
+      xargs -0 emacs -Q --batch --load scripts/format-elisp.el check'
+}
+
+@test "neovim: Vim script files are formatted" {
+  login_shell 'set -o pipefail
+    git ls-files -z ":(attr:filetype=vim)" |
+      xargs -0 nvim --clean -l scripts/format-vim.lua check'
+}

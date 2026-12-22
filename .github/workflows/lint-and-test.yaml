@@ -19,11 +19,6 @@ jobs:
           persist-credentials: false
       # Install the tools in mise.toml
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-      # Emacs checks the format of the Emacs Lisp files. The indentation depends on
-      # the version, so install the same package as in mise.toml.
-      - run: |
-          mise bootstrap packages apply --yes brew:emacs
-          echo /home/linuxbrew/.linuxbrew/bin >>"${GITHUB_PATH}"
       - run: mise run lint
 
   test:

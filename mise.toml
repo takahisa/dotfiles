@@ -46,7 +46,6 @@ os = "macos"
 "aqua:bats-core/bats-core" = "latest"
 "aqua:google/yamlfmt" = "latest"
 "aqua:koalaman/shellcheck" = "latest"
-"aqua:neovim/neovim" = "latest"
 "aqua:rhysd/actionlint" = "latest"
 "aqua:tombi-toml/tombi" = "latest"
 
@@ -100,14 +99,6 @@ git ls-files ':(attr:filetype=json)' | {
 }
 """
 
-[tasks."lint:elisp"]
-description = "Check the format of the Emacs Lisp files with Emacs"
-run = "git ls-files -z ':(attr:filetype=emacs-lisp)' | xargs -0 emacs -Q --batch --load scripts/format-elisp.el check"
-
-[tasks."lint:vim"]
-description = "Check the format of the Vim script files with Neovim"
-run = "git ls-files -z ':(attr:filetype=vim)' | xargs -0 nvim --clean -l scripts/format-vim.lua check"
-
 [tasks.format]
 description = "Run all format tasks"
 depends = ["format:*"]
@@ -137,5 +128,5 @@ description = "Format the Vim script files with Neovim"
 run = "git ls-files -z ':(attr:filetype=vim)' | xargs -0 nvim --clean -l scripts/format-vim.lua"
 
 [tasks.test]
-description = "Test the installed dotfiles with Bats"
+description = "Test the installed dotfiles and the format of the Emacs and Vim files with Bats"
 run = "bats tests"

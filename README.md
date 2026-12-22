@@ -62,8 +62,8 @@ Before you commit, run the checks:
 
 ```sh
 mise run format  # Format TOML, YAML, JSON, Emacs Lisp and Vim script
-mise run lint    # ShellCheck, actionlint, formats and file types
-mise run test    # Test the installed dotfiles with Bats
+mise run lint    # ShellCheck, actionlint, file types, and TOML, YAML and JSON formats
+mise run test    # Test the installed dotfiles, and Emacs Lisp and Vim script formats
 ```
 
 `mise tasks` shows all tasks.
