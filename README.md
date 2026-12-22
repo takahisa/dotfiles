@@ -50,24 +50,20 @@ Files under the home directory are symbolic links to this repository, so your ed
 When you add or remove a file in `config/`, update the links:
 
 ```sh
-mise dotfiles diff
-mise dotfiles apply
+mise run diff   # Show the changes
+mise run apply  # Update the links
 ```
 
 When you add a file, set its type in [.gitattributes](.gitattributes). The checks use it to find the files.
 
-Check the shell scripts with [ShellCheck](https://www.shellcheck.net/), and the GitHub Actions workflows with [actionlint](https://github.com/rhysd/actionlint):
+Before you commit, run the checks:
 
 ```sh
-git ls-files -z ':(attr:filetype=shell)' | xargs -0 shellcheck
-actionlint
+mise run lint  # ShellCheck, actionlint and file types
+mise run test  # Test the installed dotfiles with Bats
 ```
 
-Test the installed dotfiles with [Bats](https://github.com/bats-core/bats-core):
-
-```sh
-bats tests
-```
+`mise tasks` shows all tasks.
 
 ## License
 
