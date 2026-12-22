@@ -58,4 +58,11 @@ jobs:
       # Runners already have files such as ~/.bashrc, so overwrite them.
       - run: mise bootstrap --yes --force-dotfiles
       - run: mise install
-      - run: mise exec -- bats tests
+      - id: bats
+        run: mise exec -- bats --report-formatter junit --output "${RUNNER_TEMP}" tests
+      # Show the results in the job summary, also when a test failed.
+      - uses: test-summary/action@37b508cfee6d4d080eedd00b5bb240a6a784a6a5 # v2.6
+        if: ${{ !cancelled() && steps.bats.outcome != 'skipped' }}
+        with:
+          paths: ${{ runner.temp }}/report.xml
+          show: all
