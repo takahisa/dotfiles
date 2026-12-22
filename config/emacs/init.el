@@ -332,7 +332,8 @@
 
 (use-package eglot
   :ensure nil
-  :hook ((yaml-ts-mode json-ts-mode toml-ts-mode
+  :hook ((yaml-ts-mode
+          json-ts-mode toml-ts-mode
           go-ts-mode go-mod-ts-mode
           js-ts-mode typescript-ts-mode tsx-ts-mode
           mhtml-ts-mode python-ts-mode ruby-ts-mode bash-ts-mode
