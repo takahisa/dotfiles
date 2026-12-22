@@ -1,0 +1,14 @@
+# Dependabot does not support mise, so it cannot update mise.toml.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait before an update, because a malicious release is often found in a few days.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"

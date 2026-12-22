@@ -12,6 +12,7 @@
 *.toml                     filetype=toml
 *.vim                      filetype=vim
 *.yaml                     filetype=yaml
+*.yml                      filetype=yaml
 
 .gitattributes             filetype=gitattributes
 /.github/CODEOWNERS        filetype=codeowners
