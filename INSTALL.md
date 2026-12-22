@@ -13,7 +13,11 @@ Getting Started
 
 ### Linux
 
-Linux is not tested. The bash configuration can load Homebrew on Linux, but some settings are only for macOS.
+- Ubuntu 24.04 and 26.04 (x86-64)
+- [Must meet Homebrew requirements for Linux](https://docs.brew.sh/Homebrew-on-Linux#requirements)
+
+> [!NOTE]
+> Other distributions are not tested, and some settings are only for macOS.
 
 ## Prerequisites
 
@@ -23,6 +27,16 @@ Linux is not tested. The bash configuration can load Homebrew on Linux, but some
 - [Homebrew](https://brew.sh/)
   - mise can install formulae without Homebrew, but `.bash_profile` needs the `brew` command to set `PATH`.
 - [mise](https://mise.jdx.dev/getting-started.html)
+
+On Ubuntu, install these packages before Homebrew:
+
+```sh
+sudo apt-get update
+sudo apt-get install build-essential ca-certificates curl file git procps
+```
+
+> [!NOTE]
+> Homebrew needs these packages. Node.js also needs `libatomic1`, which `build-essential` installs.
 
 ## Installation
 
@@ -69,6 +83,7 @@ This makes sure that the languages and language servers in [config/mise/config.t
 
 If a configuration file already exists, mise stops and does not overwrite it.
 Back up the files in the error message, move them away, and run `mise bootstrap` again.
+For example, Ubuntu creates `~/.bashrc` for new users.
 
 > [!WARNING]
 > `mise bootstrap --force-dotfiles` overwrites existing files.

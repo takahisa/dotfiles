@@ -54,10 +54,17 @@ mise dotfiles diff
 mise dotfiles apply
 ```
 
-Check the shell scripts with [ShellCheck](https://www.shellcheck.net/):
+Check the shell scripts with [ShellCheck](https://www.shellcheck.net/), and the GitHub Actions workflows with [actionlint](https://github.com/rhysd/actionlint):
 
 ```sh
-shellcheck config/bash/.bash_profile config/bash/.bashrc config/tmux/claude-tmux.sh
+shellcheck config/bash/.bash_profile config/bash/.bashrc config/tmux/claude-tmux.sh tests/dotfiles.bats
+actionlint
+```
+
+Test the installed dotfiles with [Bats](https://github.com/bats-core/bats-core):
+
+```sh
+bats tests
 ```
 
 ## License
