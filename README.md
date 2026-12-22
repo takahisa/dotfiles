@@ -1,6 +1,8 @@
 dotfiles
 ====
 
+[![Lint and Test](https://github.com/takahisa/dotfiles/actions/workflows/lint-and-test.yaml/badge.svg?branch=main)](https://github.com/takahisa/dotfiles/actions/workflows/lint-and-test.yaml?query=branch%3Amain)
+
 ## What's Inside
 
 This dotfiles repository includes configurations for:
