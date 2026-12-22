@@ -13,7 +13,11 @@ Getting Started
 
 ### Linux
 
-Linux is not tested. The bash configuration can load Homebrew on Linux, but some settings are only for macOS.
+- Ubuntu 24.04 and 26.04 (x86-64)
+- [Must meet Homebrew requirements for Linux](https://docs.brew.sh/Homebrew-on-Linux#requirements)
+
+> [!NOTE]
+> Other distributions are not tested, and some settings are only for macOS.
 
 ## Prerequisites
 

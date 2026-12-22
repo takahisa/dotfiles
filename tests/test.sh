@@ -35,7 +35,7 @@ done
 
 check "bash: ls alias uses eza" '[[ "$(alias ls)" == *eza* ]]'
 check "readline: INPUTRC is readable" '[[ -r "${INPUTRC}" ]]'
-check "git: configuration is loaded" '[[ "$(git config --global pull.ff)" == only ]]'
+check "git: configuration is loaded" '[[ "$(git config pull.ff)" == only ]]'
 check "starship: prompt has no warnings" \
   'out="$(starship prompt 2>&1 >/dev/null)"; printf "%s" "${out}"; [[ -z "${out}" ]]'
 check "tmux: configuration is loaded" \

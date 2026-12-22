@@ -2,12 +2,15 @@
 
 ;; Load the Emacs configuration in batch mode, and fail if it reports an error.
 ;; use-package shows errors as warnings, so we need to check them here.
+;; Ignore errors from the byte compiler, because some packages contain
+;; development files that do not compile (e.g. targets/hydra-init.el in hydra).
 
 (defvar test-errors nil)
 
 (advice-add 'display-warning :before
             (lambda (type message &optional level &rest _)
-              (when (memq level '(:error :emergency))
+              (when (and (memq level '(:error :emergency))
+                         (not (eq type 'bytecomp)))
                 (push (format "%s: %s" type message) test-errors))))
 
 (setq user-emacs-directory (expand-file-name "~/.config/emacs/"))
