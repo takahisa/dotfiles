@@ -23,15 +23,20 @@ jobs:
       - run: actionlint
 
   test:
+    name: test (${{ matrix.platform }})
     needs: lint
     strategy:
       matrix:
-        os:
-          - macos-26
-          - ubuntu-24.04
-          - ubuntu-latest # 26.04
+        include:
+          - platform: macos-26
+            runner: macos-26
+          - platform: ubuntu-24.04
+            runner: ubuntu-24.04
+          # actionlint does not know the ubuntu-26.04 label yet.
+          - platform: ubuntu-26.04
+            runner: ubuntu-latest
       fail-fast: false
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
