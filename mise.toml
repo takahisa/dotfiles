@@ -35,3 +35,4 @@
 # Tools for developing this repository
 [tools]
 "aqua:koalaman/shellcheck" = "latest"
+"aqua:rhysd/actionlint" = "latest"
