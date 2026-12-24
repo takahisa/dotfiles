@@ -64,11 +64,11 @@ login_shell() {
 @test "emacs: Emacs Lisp files are formatted" {
   login_shell 'set -o pipefail
     git ls-files -z ":(attr:filetype=emacs-lisp)" |
-      xargs -0 emacs -Q --batch --load scripts/format-elisp.el check'
+      xargs -0 emacs -Q --batch --load hack/format-elisp.el check'
 }
 
 @test "neovim: Vim script files are formatted" {
   login_shell 'set -o pipefail
     git ls-files -z ":(attr:filetype=vim)" |
-      xargs -0 nvim --clean -l scripts/format-vim.lua check'
+      xargs -0 nvim --clean -l hack/format-vim.lua check'
 }

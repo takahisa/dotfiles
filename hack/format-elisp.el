@@ -1,6 +1,6 @@
 ;;; format-elisp.el --- Format Emacs Lisp files -*- lexical-binding: t -*-
 
-;; Usage: emacs -Q --batch --load scripts/format-elisp.el [check] FILE...
+;; Usage: emacs -Q --batch --load hack/format-elisp.el [check] FILE...
 ;;
 ;; With "check", list the files that are not formatted and exit with status 1.
 

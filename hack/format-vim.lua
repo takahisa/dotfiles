@@ -1,6 +1,6 @@
 -- Format Vim script files with the indent rules of Neovim.
 --
--- Usage: nvim --clean -l scripts/format-vim.lua [check] FILE...
+-- Usage: nvim --clean -l hack/format-vim.lua [check] FILE...
 --
 -- With "check", list the files that are not formatted and exit with status 1.
 

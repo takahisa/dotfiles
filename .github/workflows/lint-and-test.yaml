@@ -52,7 +52,7 @@ jobs:
             ~/.cache/go-build
             ~/Library/Caches/go-build
             ~/go/pkg/mod
-          key: go-${{ matrix.platform }}-${{ hashFiles('config/mise/config.toml') }}
+          key: go-${{ matrix.platform }}-${{ hashFiles('home/.config/mise/config.toml') }}
           restore-keys: go-${{ matrix.platform }}-
       # Runners already have files such as ~/.bashrc, so overwrite them.
       - run: mise bootstrap --yes --force-dotfiles
