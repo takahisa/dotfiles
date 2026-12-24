@@ -5,25 +5,25 @@
 #
 # Lint fails if a file has no type.
 
-*.bats                     filetype=shell
-*.el                       filetype=emacs-lisp
-*.json                     filetype=json
-*.lua                      filetype=lua
-*.md                       filetype=markdown
-*.sh                       filetype=shell
-*.toml                     filetype=toml
-*.vim                      filetype=vim
-*.yaml                     filetype=yaml
-*.yml                      filetype=yaml
+*.bats                           filetype=shell
+*.el                             filetype=emacs-lisp
+*.json                           filetype=json
+*.lua                            filetype=lua
+*.md                             filetype=markdown
+*.sh                             filetype=shell
+*.toml                           filetype=toml
+*.vim                            filetype=vim
+*.yaml                           filetype=yaml
+*.yml                            filetype=yaml
 
-.gitattributes             filetype=gitattributes
-/.github/CODEOWNERS        filetype=codeowners
-.gitignore                 filetype=gitignore
+.gitattributes                   filetype=gitattributes
+/.github/CODEOWNERS              filetype=codeowners
+.gitignore                       filetype=gitignore
 
-/config/bash/.bash_profile filetype=shell
-/config/bash/.bashrc       filetype=shell
-/config/git/config         filetype=gitconfig
-/config/git/ignore         filetype=gitignore
-/config/readline/inputrc   filetype=readline
-/config/tmux/tmux.conf     filetype=tmux
-/config/vim/vimrc          filetype=vim
+/home/.bash_profile              filetype=shell
+/home/.bashrc                    filetype=shell
+/home/.config/git/config         filetype=gitconfig
+/home/.config/git/ignore         filetype=gitignore
+/home/.config/readline/inputrc   filetype=readline
+/home/.config/tmux/tmux.conf     filetype=tmux
+/home/.config/vim/vimrc          filetype=vim

@@ -77,7 +77,7 @@ exec "${SHELL}" -l
 mise install
 ```
 
-This makes sure that the languages and language servers in [config/mise/config.toml](config/mise/config.toml) are installed.
+This makes sure that the languages and language servers in [home/.config/mise/config.toml](home/.config/mise/config.toml) are installed.
 
 ### Existing Configuration Files
 

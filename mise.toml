@@ -37,9 +37,9 @@ artifact = "Alacritty.app"
 os = "macos"
 
 [dotfiles]
-"~/.config" = { source = "config", mode = "symlink-each" }
-"~/.bash_profile" = "config/bash/.bash_profile"
-"~/.bashrc" = "config/bash/.bashrc"
+"~/.config" = { source = "home/.config", mode = "symlink-each" }
+"~/.bash_profile" = "home/.bash_profile"
+"~/.bashrc" = "home/.bashrc"
 
 # Tools for developing this repository
 [tools]
@@ -54,7 +54,7 @@ description = "Show what apply would change"
 run = "mise dotfiles diff"
 
 [tasks.apply]
-description = "Update the links to the files in config/"
+description = "Update the links to the files in home/"
 run = "mise dotfiles apply"
 
 [tasks.lint]
@@ -121,12 +121,12 @@ done
 
 [tasks."format:elisp"]
 description = "Format the Emacs Lisp files with Emacs"
-run = "git ls-files -z ':(attr:filetype=emacs-lisp)' | xargs -0 emacs -Q --batch --load scripts/format-elisp.el"
+run = "git ls-files -z ':(attr:filetype=emacs-lisp)' | xargs -0 emacs -Q --batch --load hack/format-elisp.el"
 
 [tasks."format:vim"]
 description = "Format the Vim script files with Neovim"
-run = "git ls-files -z ':(attr:filetype=vim)' | xargs -0 nvim --clean -l scripts/format-vim.lua"
+run = "git ls-files -z ':(attr:filetype=vim)' | xargs -0 nvim --clean -l hack/format-vim.lua"
 
 [tasks.test]
 description = "Test the installed dotfiles and the format of the Emacs and Vim files with Bats"
-run = "bats tests"
+run = "bats hack"

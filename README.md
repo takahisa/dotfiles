@@ -49,7 +49,7 @@ See [INSTALL.md](INSTALL.md) for more details.
 ## Development
 
 Files under the home directory are symbolic links to this repository, so your edits are used directly.
-When you add or remove a file in `config/`, update the links:
+When you add or remove a file in `home/`, update the links:
 
 ```sh
 mise run diff   # Show the changes
