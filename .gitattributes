@@ -6,3 +6,6 @@
 *.toml         filetype=toml
 *.yaml         filetype=yaml
 *.yml          filetype=yaml
+*.sh                 filetype=sh
+tasks/*              filetype=sh
+template/.bash*.tera filetype=sh

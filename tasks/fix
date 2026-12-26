@@ -1,8 +1,10 @@
 #!/bin/bash
-#MISE description="Format JSON, YAML and TOML files"
-set -euo pipefail
+#MISE description="Format JSON, YAML, TOML and shell files"
+# Do not stop at an error: format as many files as possible.
+set -uo pipefail
 
 # The "filetype" attribute is set in .gitattributes.
 git ls-files -z ':(attr:filetype=json)' | xargs -0 -r -n1 yq -i -p json -o json .
 git ls-files -z ':(attr:filetype=yaml)' | xargs -0 -r -n1 yq -i -p yaml -o yaml .
 git ls-files -z ':(attr:filetype=toml)' | xargs -0 -r tombi format
+git ls-files -z ':(attr:filetype=sh)' | xargs -0 -r shfmt -w -ln bash -i 2 -ci

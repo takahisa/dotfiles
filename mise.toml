@@ -92,5 +92,10 @@ source = "config/alacritty/alacritty.windows.toml"
 mode = "copy"
 variants = [{ os = ["windows"] }]
 
+[tools]
+# Tools to develop this repository (used by the lint and fix tasks)
+"aqua:koalaman/shellcheck" = "latest"
+"aqua:mvdan/sh" = "latest"
+
 [task_config]
 includes = ["tasks"]
