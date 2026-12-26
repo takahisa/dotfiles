@@ -93,7 +93,9 @@ mode = "copy"
 variants = [{ os = ["windows"] }]
 
 [tools]
-# Tools to develop this repository (used by the lint and fix tasks)
+# Tools to develop and test this repository
+"aqua:mikefarah/yq" = "latest"
+"aqua:tombi-toml/tombi" = "latest"
 "aqua:koalaman/shellcheck" = "latest"
 "aqua:mvdan/sh" = "latest"
 
