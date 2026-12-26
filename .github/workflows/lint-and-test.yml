@@ -1,4 +1,4 @@
-name: CI
+name: lint-and-test
 on:
   push:
     branches: [main]
@@ -7,11 +7,16 @@ permissions:
   contents: read
 jobs:
   lint-and-test:
+    name: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+        include:
+          - os: macos
+            runner: macos-latest
+          - os: linux
+            runner: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     env:
       MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
