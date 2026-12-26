@@ -2,48 +2,9 @@
 #MISE description="Format JSON, YAML and TOML files"
 set -euo pipefail
 
-# Print the tracked files with the given "filetype" attribute (see .gitattributes),
-# separated by NUL.
-files() {
-  git ls-files -z ":(attr:filetype=$1)"
-}
+# List the tracked files with the given "filetype" attribute (see .gitattributes).
+files() { git ls-files -z ":(attr:filetype=$1)"; }
 
-tmp="$(mktemp)"
-trap 'rm -f "${tmp}"' EXIT
-
-status=0
-
-# Usage: format FILE COMMAND [ARGS...]
-# Run COMMAND ARGS... FILE, which prints the formatted file, and write the result
-# back to FILE only when the content changes.
-format() {
-  local file="$1"
-  shift
-  if ! "$@" "${file}" >"${tmp}"; then
-    echo "error: ${file}: cannot format" >&2
-    status=1
-    return
-  fi
-  if ! cmp -s "${tmp}" "${file}"; then
-    cat "${tmp}" >"${file}"
-    echo "formatted: ${file}"
-  fi
-}
-
-while IFS= read -r -d '' file; do
-  format "${file}" jq .
-done < <(files json)
-
-while IFS= read -r -d '' file; do
-  format "${file}" yq eval '.'
-done < <(files yaml)
-
-toml_files=()
-while IFS= read -r -d '' file; do
-  toml_files+=("${file}")
-done < <(files toml)
-if [[ ${#toml_files[@]} -gt 0 ]] && ! tombi format "${toml_files[@]}"; then
-  status=1
-fi
-
-exit "${status}"
+files json | xargs -0 -r -n1 yq -i -p json -o json .
+files yaml | xargs -0 -r -n1 yq -i -p yaml -o yaml .
+files toml | xargs -0 -r tombi format

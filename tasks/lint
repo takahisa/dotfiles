@@ -2,34 +2,9 @@
 #MISE description="Lint JSON, YAML and TOML files"
 set -euo pipefail
 
-# Print the tracked files with the given "filetype" attribute (see .gitattributes),
-# separated by NUL.
-files() {
-  git ls-files -z ":(attr:filetype=$1)"
-}
+# List the tracked files with the given "filetype" attribute (see .gitattributes).
+files() { git ls-files -z ":(attr:filetype=$1)"; }
 
-status=0
-
-while IFS= read -r -d '' file; do
-  if ! jq empty "${file}"; then
-    echo "error: ${file}: invalid JSON" >&2
-    status=1
-  fi
-done < <(files json)
-
-while IFS= read -r -d '' file; do
-  if ! yq eval '.' "${file}" >/dev/null; then
-    echo "error: ${file}: invalid YAML" >&2
-    status=1
-  fi
-done < <(files yaml)
-
-toml_files=()
-while IFS= read -r -d '' file; do
-  toml_files+=("${file}")
-done < <(files toml)
-if [[ ${#toml_files[@]} -gt 0 ]] && ! tombi lint "${toml_files[@]}"; then
-  status=1
-fi
-
-exit "${status}"
+files json | xargs -0 -r -n1 yq -p json -o json . >/dev/null
+files yaml | xargs -0 -r -n1 yq -p yaml -o yaml . >/dev/null
+files toml | xargs -0 -r tombi lint
