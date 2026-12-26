@@ -23,3 +23,5 @@ STARSHIP_CONFIG = "{{ xdg_config_home }}/starship/starship.toml"
 INPUTRC = "{{ xdg_config_home }}/readline/inputrc"
 # https://docs.npmjs.com/cli/using-npm/config#cache
 NPM_CONFIG_CACHE = "{{ xdg_cache_home }}/npm"
+# https://go.dev/wiki/GOPATH
+GOPATH = "{{ xdg_data_home }}/go"
