@@ -1,0 +1,4 @@
+# The custom "filetype" attribute lets tools such as linters find their target files:
+#   git ls-files ':(attr:filetype=gitignore)'
+.gitattributes filetype=gitattributes
+.gitignore     filetype=gitignore

@@ -1,0 +1,3 @@
+# Local files. These may contain sensitive information, so never commit them.
+*.local
+*.local.*
