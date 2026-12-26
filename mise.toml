@@ -1,42 +1,3 @@
-# 2026年9月1日、macOS の Gatekeeper検査を通過しない Cask 全般が HomeBrew によって無効化された。
-# https://brew.sh/2025/11/12/homebrew-5.0.0/
-# この影響により、HomeBrew Cask を利用した Alacritty のインストールができなくなってしまっている。
-# Alacritty については GitHub 経由でインストールを行うことで回避策とする。
-[bootstrap.packages."macos-app:alacritty"]
-version = "0.17.0"
-url = "https://github.com/alacritty/alacritty/releases/download/v{{version}}/Alacritty-v{{version}}.dmg"
-sha256 = "ad8d7de35fb38e43184776cac6dfee05ca325caa0b6639a06a55e54e4b026620"
-artifact = "Alacritty.app"
-os = "macos"
-
-[bootstrap.packages."brew-cask:font-udev-gothic-nf"]
-version = "latest"
-os = "macos"
-
-[bootstrap.packages."brew-cask:font-udev-gothic"]
-version = "latest"
-os = "macos"
-
-[bootstrap.packages."brew-cask:claude-code"]
-version = "latest"
-os = "unix"
-
-[bootstrap.hooks.pre-packages]
-run_windows = 'scoop import "{{ config_root }}/hack/windows/scoop.json"'
-
-# 環境差異を避けるため、Alacritty は macOS と同じバージョンに固定する。
-[bootstrap.packages."scoop:alacritty"]
-version = "0.17.0"
-os = "windows"
-
-[bootstrap.packages."scoop:jp-fonts/UDEV-Gothic-NF"]
-version =  "latest"
-os = "windows"
-
-[bootstrap.packages."scoop:jp-fonts/UDEV-Gothic"]
-version =  "latest"
-os = "windows"
-
 [bootstrap.packages]
 "brew:coreutils" = "latest"
 "brew:moreutils" = "latest"
@@ -68,15 +29,48 @@ os = "windows"
 "brew:mise" = "latest"
 "brew:aqua" = "latest"
 
+# 2026年9月1日、macOS の Gatekeeper検査を通過しない Cask 全般が HomeBrew によって無効化された。
+# https://brew.sh/2025/11/12/homebrew-5.0.0/
+# この影響により、HomeBrew Cask を利用した Alacritty のインストールができなくなってしまっている。
+# Alacritty については GitHub 経由でインストールを行うことで回避策とする。
+[bootstrap.packages."macos-app:alacritty"]
+version = "0.17.0"
+url = "https://github.com/alacritty/alacritty/releases/download/v{{version}}/Alacritty-v{{version}}.dmg"
+sha256 = "ad8d7de35fb38e43184776cac6dfee05ca325caa0b6639a06a55e54e4b026620"
+artifact = "Alacritty.app"
+os = "macos"
+
+[bootstrap.packages."brew-cask:font-udev-gothic-nf"]
+version = "latest"
+os = "macos"
+
+[bootstrap.packages."brew-cask:font-udev-gothic"]
+version = "latest"
+os = "macos"
+
+[bootstrap.packages."brew-cask:claude-code"]
+version = "latest"
+os = "unix"
+
+# 環境差異を避けるため、Alacritty は macOS と同じバージョンに固定する。
+[bootstrap.packages."scoop:alacritty"]
+version = "0.17.0"
+os = "windows"
+
+[bootstrap.packages."scoop:jp-fonts/UDEV-Gothic-NF"]
+version = "latest"
+os = "windows"
+
+[bootstrap.packages."scoop:jp-fonts/UDEV-Gothic"]
+version = "latest"
+os = "windows"
+
+[bootstrap.hooks.pre-packages]
+run_windows = 'scoop import "{{ config_root }}/hack/windows/scoop.json"'
+
 [bootstrap.repos]
 "~/workspace/dotfiles" = { url = "git@github.com:takahisa/dotfiles.git", ref = "main" }
 
-[dotfiles."~/AppData/Roaming/alacritty/alacritty.toml"]
-source = "{{ config_root }}/home/.config/alacritty/alacritty.windows.toml"
-mode = "copy"
-variants = [{ os = ["windows"] }]
-
-# ~/.config には他のアプリケーションの設定も置かれるため、ディレクトリごとではなくファイル単位で symlink する。
 [dotfiles."~/.config"]
 source = "{{ config_root }}/home/.config"
 mode = "symlink-each"
@@ -92,3 +86,8 @@ variants = [{ os = "unix" }]
 source = "{{ config_root }}/home/.bashrc"
 mode = "symlink"
 variants = [{ os = "unix" }]
+
+[dotfiles."~/AppData/Roaming/alacritty/alacritty.toml"]
+source = "{{ config_root }}/home/.config/alacritty/alacritty.windows.toml"
+mode = "copy"
+variants = [{ os = ["windows"] }]
