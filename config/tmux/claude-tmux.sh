@@ -183,7 +183,9 @@ update_status() {
 
 open_session() {
   local name
-  check_commands claude || { wait_key; return; }
+  check_commands claude || {
+    wait_key; return
+  }
   remember_outer_client
   name="claude-$(pwd | cksum | cut -d ' ' -f 1)"
   # If Claude Code fails, keep the error on the screen until Enter is pressed.
@@ -192,10 +194,15 @@ open_session() {
 
 select_session() {
   local list selected pane session
-  check_commands claude fzf jq || { wait_key; return; }
+  check_commands claude fzf jq || {
+    wait_key; return
+  }
   remember_outer_client
 
-  if ! list="$(set -o pipefail; list_sessions)"; then
+  if ! list="$(
+    set -o pipefail
+    list_sessions
+  )"; then
     echo "セッションの一覧を取得できませんでした。"
     wait_key
     return

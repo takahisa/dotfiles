@@ -13,7 +13,6 @@ export HISTFILESIZE="50000"
 export HISTCONTROL="erasedups"
 export HISTIGNORE="ls:ll:la:pwd:exit:clear:history:h:c:r:q"
 
-
 shopt -s no_empty_cmd_completion
 shopt -s nullglob
 shopt -s extglob
@@ -49,7 +48,6 @@ alias mv='mv -i'
 
 alias fd='fd --hidden --follow --exclude .git'
 alias rg='rg --hidden --follow --glob "!.git"'
-
 
 if type mise >/dev/null 2>&1; then
   eval "$(mise activate bash)"
