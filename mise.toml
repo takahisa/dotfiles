@@ -50,7 +50,7 @@ os = "macos"
 
 [bootstrap.packages."brew-cask:claude-code"]
 version = "latest"
-os = "unix"
+os = "macos"
 
 # 環境差異を避けるため、Alacritty は macOS と同じバージョンに固定する。
 [bootstrap.packages."scoop:alacritty"]
