@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  lint-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Homebrew is installed on the Ubuntu runner, but it is not in PATH.
+      - name: Add Homebrew to PATH
+        if: runner.os == 'Linux'
+        run: echo /home/linuxbrew/.linuxbrew/bin >> "${GITHUB_PATH}"
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+      # Skip repos: this repository is already checked out, and the runner has
+      # no SSH key to clone it. Force dotfiles: the runner has its own ~/.bashrc.
+      - name: Bootstrap
+        run: mise bootstrap --yes --skip repos --force-dotfiles
+      - name: Lint
+        run: mise run lint
+      - name: Test
+        run: mise run test
