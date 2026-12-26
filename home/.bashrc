@@ -7,7 +7,6 @@ if [[ "${-}" != *i* ]]; then
 fi
 
 export HISTSIZE="10000"
-export HISTFILE="${HOME}/.bash_history"
 export HISTFILESIZE="50000"
 export HISTCONTROL="erasedups"
 export HISTIGNORE="ls:ll:la:pwd:exit:clear:history:h:c:r:q"
@@ -52,6 +51,11 @@ alias rg='rg --hidden --follow --glob "!.git"'
 
 if type mise >/dev/null 2>&1; then
   eval "$(mise activate bash)"
+fi
+
+# Bash does not create the directory for HISTFILE (set by mise).
+if [[ -n "${HISTFILE}" && ! -d "${HISTFILE%/*}" ]]; then
+  mkdir -p "${HISTFILE%/*}"
 fi
 
 if type starship >/dev/null 2>&1; then
