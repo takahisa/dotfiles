@@ -1,7 +1,0 @@
-# Defaults to true starting with mise 2027.6.0
-# https://mise.jdx.dev/configuration/settings.html#auto_env
-auto_env = true
-
-# Defaults to true starting with mise 2027.8.10
-# https://mise.jdx.dev/configuration/settings.html#env_conf_d
-env_conf_d = true
