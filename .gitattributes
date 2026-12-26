@@ -1,11 +1,11 @@
 # The custom "filetype" attribute lets tools such as linters find their target files:
 #   git ls-files ':(attr:filetype=gitignore)'
-.gitattributes   filetype=gitattributes
-.gitignore       filetype=gitignore
-*.json           filetype=json
-*.toml           filetype=toml
-*.yaml           filetype=yaml
-*.yml            filetype=yaml
-*.sh             filetype=sh
-tasks/*          filetype=sh
-templates/.bash* filetype=sh
+.gitattributes filetype=gitattributes
+.gitignore     filetype=gitignore
+*.json         filetype=json
+*.toml         filetype=toml
+*.yaml         filetype=yaml
+*.yml          filetype=yaml
+*.sh           filetype=sh
+tasks/*        filetype=sh
+config/bash/*  filetype=sh

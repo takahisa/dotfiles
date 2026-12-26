@@ -65,7 +65,7 @@ if type zoxide >/dev/null 2>&1; then
   eval "$(zoxide init bash --cmd cd)"
 fi
 
-# Load ~/.bashrc.local
-if [[ -r "${HOME}/.bashrc.local" ]]; then
-  source "${HOME}/.bashrc.local"
+# Load bashrc.local for settings only for this machine
+if [[ -r "${XDG_CONFIG_HOME:-${HOME}/.config}/bash/bashrc.local" ]]; then
+  source "${XDG_CONFIG_HOME:-${HOME}/.config}/bash/bashrc.local"
 fi
