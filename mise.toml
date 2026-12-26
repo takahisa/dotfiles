@@ -72,13 +72,23 @@ os = "windows"
 "~/workspace/dotfiles" = { url = "git@github.com:takahisa/dotfiles.git", ref = "main" }
 
 [dotfiles."~/AppData/Roaming/alacritty/alacritty.toml"]
-source = "{{ config_root }}/config/alacritty/alacritty.windows.toml"
+source = "{{ config_root }}/home/.config/alacritty/alacritty.windows.toml"
 mode = "copy"
 variants = [{ os = ["windows"] }]
 
 # ~/.config には他のアプリケーションの設定も置かれるため、ディレクトリごとではなくファイル単位で symlink する。
 [dotfiles."~/.config"]
-source = "{{ config_root }}/config"
+source = "{{ config_root }}/home/.config"
 mode = "symlink-each"
 exclude = ["*.windows.toml"]
+variants = [{ os = "unix" }]
+
+[dotfiles."~/.bash_profile"]
+source = "{{ config_root }}/home/.bash_profile"
+mode = "symlink"
+variants = [{ os = "unix" }]
+
+[dotfiles."~/.bashrc"]
+source = "{{ config_root }}/home/.bashrc"
+mode = "symlink"
 variants = [{ os = "unix" }]
