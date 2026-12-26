@@ -40,12 +40,12 @@ done
 # Add ~/.local/bin to PATH
 export PATH="${HOME}/.local/bin:${PATH}"
 
-# Load bash_profile.local for settings only for this machine
-if [[ -r "${XDG_CONFIG_HOME}/bash/bash_profile.local" ]]; then
-  source "${XDG_CONFIG_HOME}/bash/bash_profile.local"
+# Load ~/.bash_profile.local for settings only for this machine
+if [[ -r "${HOME}/.bash_profile.local" ]]; then
+  source "${HOME}/.bash_profile.local"
 fi
 
-# Load bashrc
-if [[ -r "${XDG_CONFIG_HOME}/bash/bashrc" ]]; then
-  source "${XDG_CONFIG_HOME}/bash/bashrc"
+# Load ~/.bashrc
+if [[ -r "${HOME}/.bashrc" ]]; then
+  source "${HOME}/.bashrc"
 fi

@@ -74,21 +74,18 @@ run_windows = 'scoop import "{{ config_root }}/hack/windows/scoop.json"'
 [dotfiles."~/.config"]
 source = "config"
 mode = "symlink-each"
-exclude = ["*.windows.toml"]
+# Files starting with "." go to the home directory, not ~/.config (see the entries below).
+exclude = ["*.windows.toml", ".*"]
 variants = [{ os = "unix" }]
 
 [dotfiles."~/.bash_profile"]
-# Bash reads only ~/.bash_profile, so load the real file in $XDG_CONFIG_HOME from here.
-content = '''
-source "${XDG_CONFIG_HOME:-${HOME}/.config}/bash/bash_profile"
-'''
+source = "config/bash/.bash_profile"
+mode = "symlink"
 variants = [{ os = "unix" }]
 
 [dotfiles."~/.bashrc"]
-# Bash reads only ~/.bashrc, so load the real file in $XDG_CONFIG_HOME from here.
-content = '''
-source "${XDG_CONFIG_HOME:-${HOME}/.config}/bash/bashrc"
-'''
+source = "config/bash/.bashrc"
+mode = "symlink"
 variants = [{ os = "unix" }]
 
 [dotfiles."~/AppData/Roaming/alacritty/alacritty.toml"]
