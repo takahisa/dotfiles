@@ -78,12 +78,12 @@ exclude = ["*.windows.toml"]
 variants = [{ os = "unix" }]
 
 [dotfiles."~/.bash_profile"]
-source = "template/.bash_profile.tera"
+source = "templates/.bash_profile.tera"
 mode = "template"
 variants = [{ os = "unix" }]
 
 [dotfiles."~/.bashrc"]
-source = "template/.bashrc.tera"
+source = "templates/.bashrc.tera"
 mode = "template"
 variants = [{ os = "unix" }]
 
