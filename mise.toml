@@ -72,22 +72,22 @@ run_windows = 'scoop import "{{ config_root }}/hack/windows/scoop.json"'
 "~/workspace/dotfiles" = { url = "git@github.com:takahisa/dotfiles.git", ref = "main" }
 
 [dotfiles."~/.config"]
-source = "home/.config"
+source = "config"
 mode = "symlink-each"
 exclude = ["*.windows.toml"]
 variants = [{ os = "unix" }]
 
 [dotfiles."~/.bash_profile"]
-source = "home/.bash_profile"
-mode = "symlink"
+source = "template/.bash_profile.tera"
+mode = "template"
 variants = [{ os = "unix" }]
 
 [dotfiles."~/.bashrc"]
-source = "home/.bashrc"
-mode = "symlink"
+source = "template/.bashrc.tera"
+mode = "template"
 variants = [{ os = "unix" }]
 
 [dotfiles."~/AppData/Roaming/alacritty/alacritty.toml"]
-source = "home/.config/alacritty/alacritty.windows.toml"
+source = "config/alacritty/alacritty.windows.toml"
 mode = "copy"
 variants = [{ os = ["windows"] }]
