@@ -74,8 +74,7 @@ run_windows = 'scoop import "{{ config_root }}/hack/windows/scoop.json"'
 [dotfiles."~/.config"]
 source = "config"
 mode = "symlink-each"
-# Files starting with "." go to the home directory, not ~/.config (see the entries below).
-exclude = ["*.windows.toml", ".*"]
+exclude = [".*", "*.linux.*", "*.macos.*", "*.unix.*", "*.windows.*"]
 variants = [{ os = "unix" }]
 
 [dotfiles."~/.bash_profile"]
