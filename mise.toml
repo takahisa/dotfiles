@@ -75,3 +75,10 @@ os = "windows"
 source = "{{ config_root }}/config/alacritty/alacritty.windows.toml"
 mode = "copy"
 variants = [{ os = ["windows"] }]
+
+# ~/.config には他のアプリケーションの設定も置かれるため、ディレクトリごとではなくファイル単位で symlink する。
+[dotfiles."~/.config"]
+source = "{{ config_root }}/config"
+mode = "symlink-each"
+exclude = ["*.windows.toml"]
+variants = [{ os = "unix" }]
