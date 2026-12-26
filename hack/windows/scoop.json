@@ -1,0 +1,12 @@
+{
+  "buckets": [
+    {
+      "Name": "extras",
+      "Source": "https://github.com/ScoopInstaller/Extras"
+    },
+    {
+      "Name": "jp-fonts",
+      "Source": "https://github.com/ppyv/scoop-jp-fonts"
+    }
+  ]
+}
