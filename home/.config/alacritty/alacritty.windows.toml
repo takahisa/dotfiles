@@ -1,0 +1,68 @@
+[window]
+decorations = "Full"
+decorations_theme_variant = "Dark"
+
+[window.dimensions]
+columns = 120
+lines = 40
+
+[window.padding]
+x = 10
+y = 10
+
+[selection]
+save_to_clipboard = true
+
+[env]
+WSLENV = "TERM:COLORTERM"
+
+[terminal.shell]
+program = "wsl.exe"
+args = ["--cd", "~", "-e", "bash", "-l", "-c", "tmux new -A -s default"]
+
+[font]
+size = 12.0
+
+[font.normal]
+family = "UDEV Gothic 35NF"
+style = "Regular"
+
+[font.italic]
+family = "UDEV Gothic 35NF"
+style = "Italic"
+
+[font.bold]
+family = "UDEV Gothic 35NF"
+style = "Bold"
+
+[font.bold_italic]
+family = "UDEV Gothic 35NF"
+style = "BoldItalic"
+
+[colors.primary]
+foreground = "#F8F8F2"
+background = "#282A36"
+
+[colors.normal]
+black = "#282A36"
+white = "#F8F8F2"
+red = "#FF5555"
+blue = "#BD93F9"
+cyan = "#8BE9FD"
+green = "#50FA7B"
+yellow = "#F1FA8C"
+magenta = "#7272a4"
+
+[colors.bright]
+white = "#F8F8F2"
+black = "#6272A4"
+red = "#E63946"
+blue = "#8E4FE6"
+cyan = "#39A5D8"
+green = "#2FC461"
+yellow = "#D4B338"
+magenta = "#5D6CDF"
+
+[[mouse.bindings]]
+mouse = "Right"
+action = "PasteSelection"
