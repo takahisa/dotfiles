@@ -1,3 +1,5 @@
 [tools]
+"aqua:google/go-jsonnet" = "latest"
+
 # Language server for Emacs (eglot)
 "aqua:grafana/jsonnet-language-server" = "latest"
