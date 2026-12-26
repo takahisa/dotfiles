@@ -1,0 +1,12 @@
+#!/bin/bash
+#MISE description="Check that JSON files are valid"
+set -euo pipefail
+
+status=0
+while IFS= read -r -d '' file; do
+  if ! jq empty "${file}"; then
+    echo "error: ${file}: invalid JSON" >&2
+    status=1
+  fi
+done < <(git ls-files -z ':(attr:filetype=json)')
+exit "${status}"

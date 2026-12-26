@@ -1,0 +1,12 @@
+#!/bin/bash
+#MISE description="Check that YAML files are valid"
+set -euo pipefail
+
+status=0
+while IFS= read -r -d '' file; do
+  if ! yq eval '.' "${file}" >/dev/null; then
+    echo "error: ${file}: invalid YAML" >&2
+    status=1
+  fi
+done < <(git ls-files -z ':(attr:filetype=yaml)')
+exit "${status}"

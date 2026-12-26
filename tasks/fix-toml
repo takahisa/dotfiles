@@ -1,0 +1,12 @@
+#!/bin/bash
+#MISE description="Format TOML files with tombi"
+set -euo pipefail
+
+files=()
+while IFS= read -r -d '' file; do
+  files+=("${file}")
+done < <(git ls-files -z ':(attr:filetype=toml)')
+
+if [[ ${#files[@]} -gt 0 ]]; then
+  tombi format "${files[@]}"
+fi

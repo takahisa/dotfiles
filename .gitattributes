@@ -2,3 +2,7 @@
 #   git ls-files ':(attr:filetype=gitignore)'
 .gitattributes filetype=gitattributes
 .gitignore     filetype=gitignore
+*.json         filetype=json
+*.toml         filetype=toml
+*.yaml         filetype=yaml
+*.yml          filetype=yaml

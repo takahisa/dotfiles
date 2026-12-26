@@ -91,3 +91,6 @@ variants = [{ os = "unix" }]
 source = "config/alacritty/alacritty.windows.toml"
 mode = "copy"
 variants = [{ os = ["windows"] }]
+
+[task_config]
+includes = ["tasks"]
