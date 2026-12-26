@@ -2,9 +2,7 @@
 #MISE description="Format JSON, YAML and TOML files"
 set -euo pipefail
 
-# List the tracked files with the given "filetype" attribute (see .gitattributes).
-files() { git ls-files -z ":(attr:filetype=$1)"; }
-
-files json | xargs -0 -r -n1 yq -i -p json -o json .
-files yaml | xargs -0 -r -n1 yq -i -p yaml -o yaml .
-files toml | xargs -0 -r tombi format
+# The "filetype" attribute is set in .gitattributes.
+git ls-files -z ':(attr:filetype=json)' | xargs -0 -r -n1 yq -i -p json -o json .
+git ls-files -z ':(attr:filetype=yaml)' | xargs -0 -r -n1 yq -i -p yaml -o yaml .
+git ls-files -z ':(attr:filetype=toml)' | xargs -0 -r tombi format
