@@ -1,0 +1,8 @@
+#!/bin/bash
+#MISE description="Test that this machine is set up as configured"
+set -euo pipefail
+
+mise bootstrap packages status --missing
+mise dotfiles status --missing
+# mise ls --missing lists the missing tools, but always exits with status 0.
+test -z "$(mise ls --missing)"
