@@ -21,7 +21,5 @@ ruby = "latest"
 STARSHIP_CONFIG = "{{ xdg_config_home }}/starship/starship.toml"
 # https://www.gnu.org/software/bash/manual/html_node/Readline-Init-File.html
 INPUTRC = "{{ xdg_config_home }}/readline/inputrc"
-# https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html
-HISTFILE = "{{ xdg_state_home }}/bash/history"
 # https://docs.npmjs.com/cli/using-npm/config#cache
 NPM_CONFIG_CACHE = "{{ xdg_cache_home }}/npm"
