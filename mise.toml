@@ -78,13 +78,13 @@ exclude = ["*.windows.toml"]
 variants = [{ os = "unix" }]
 
 [dotfiles."~/.bash_profile"]
-source = "templates/.bash_profile.tera"
-mode = "template"
+source = "templates/.bash_profile"
+mode = "symlink"
 variants = [{ os = "unix" }]
 
 [dotfiles."~/.bashrc"]
-source = "templates/.bashrc.tera"
-mode = "template"
+source = "templates/.bashrc"
+mode = "symlink"
 variants = [{ os = "unix" }]
 
 [dotfiles."~/AppData/Roaming/alacritty/alacritty.toml"]
