@@ -1,5 +1,5 @@
 #!/bin/bash
-#MISE description="Lint JSON, YAML, TOML and shell files"
+#MISE description="Lint JSON, YAML, TOML, shell and GitHub Actions files"
 set -euo pipefail
 
 # The "filetype" attribute is set in .gitattributes.
@@ -9,3 +9,4 @@ git ls-files -z ':(attr:filetype=toml)' | xargs -0 -r tombi lint
 git ls-files -z ':(attr:filetype=toml)' | xargs -0 -r tombi format --check
 git ls-files -z ':(attr:filetype=sh)' | xargs -0 -r shellcheck -s bash
 git ls-files -z ':(attr:filetype=sh)' | xargs -0 -r shfmt -d -ln bash -i 2 -ci
+actionlint

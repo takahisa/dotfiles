@@ -98,6 +98,7 @@ variants = [{ os = ["windows"] }]
 "aqua:tombi-toml/tombi" = "latest"
 "aqua:koalaman/shellcheck" = "latest"
 "aqua:mvdan/sh" = "latest"
+"aqua:rhysd/actionlint" = "latest"
 
 [task_config]
 includes = ["tasks"]
