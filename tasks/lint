@@ -3,8 +3,8 @@
 set -euo pipefail
 
 # The "filetype" attribute is set in .gitattributes.
-git ls-files -z ':(attr:filetype=json)' | xargs -0 -r -n1 yq -p json -o json . >/dev/null
-git ls-files -z ':(attr:filetype=yaml)' | xargs -0 -r -n1 yq -p yaml -o yaml . >/dev/null
+git ls-files -z ':(attr:filetype=json)' | xargs -0 -r -n1 sh -c 'yq -p json -o json . "$1" | diff -u "$1" -' _
+git ls-files -z ':(attr:filetype=yaml)' | xargs -0 -r -n1 sh -c 'yq -p yaml -o yaml . "$1" | diff -u "$1" -' _
 git ls-files -z ':(attr:filetype=toml)' | xargs -0 -r tombi lint
 git ls-files -z ':(attr:filetype=toml)' | xargs -0 -r tombi format --check
 git ls-files -z ':(attr:filetype=sh)' | xargs -0 -r shellcheck -s bash
