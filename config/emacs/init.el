@@ -346,7 +346,8 @@
               ("C-c l a" . eglot-code-actions)
               ("C-c l f" . eglot-format-buffer))
   :config
-  ;; Eglot prefers basedpyright to ty when both are installed.
+  ;; Use ty for Python. add-to-list puts this entry first, so Eglot uses it
+  ;; even when another server such as basedpyright is installed.
   (add-to-list 'eglot-server-programs
                '((python-mode python-ts-mode) "ty" "server"))
   (add-to-list 'eglot-server-programs
