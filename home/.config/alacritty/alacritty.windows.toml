@@ -66,4 +66,3 @@ magenta = "#5D6CDF"
 [[mouse.bindings]]
 mouse = "Right"
 action = "PasteSelection"
-  
