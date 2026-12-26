@@ -1,2 +1,8 @@
 [tools]
-rust = { version = "latest", components = "rust-analyzer" }
+rust = { version = "latest", components = "clippy,rustfmt,rust-analyzer,rust-src" }
+
+[env]
+# https://rust-lang.github.io/rustup/environment-variables.html
+RUSTUP_HOME = "{{ xdg_data_home }}/rustup"
+# https://doc.rust-lang.org/cargo/guide/cargo-home.html
+CARGO_HOME = "{{ xdg_data_home }}/cargo"
