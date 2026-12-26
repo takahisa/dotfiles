@@ -1,0 +1,5 @@
+[tools]
+python = "latest"
+
+# Language server for Emacs (eglot)
+"aqua:astral-sh/ty" = "latest"

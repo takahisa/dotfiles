@@ -1,0 +1,3 @@
+[tools]
+# Language server for Emacs (eglot)
+"aqua:grafana/jsonnet-language-server" = "latest"

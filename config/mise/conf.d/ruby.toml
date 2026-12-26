@@ -1,0 +1,5 @@
+[tools]
+ruby = "latest"
+
+# Language server for Emacs (eglot)
+"gem:ruby-lsp" = "latest"

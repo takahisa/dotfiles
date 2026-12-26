@@ -1,0 +1,9 @@
+[tools]
+go = "1.27.5"
+
+# Language server for Emacs (eglot)
+"go:golang.org/x/tools/gopls" = "latest"
+
+[env]
+# https://go.dev/wiki/GOPATH
+GOPATH = "{{ xdg_data_home }}/go"

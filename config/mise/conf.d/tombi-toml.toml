@@ -1,0 +1,3 @@
+[tools]
+# Language server for Emacs (eglot)
+"aqua:tombi-toml/tombi" = "latest"
