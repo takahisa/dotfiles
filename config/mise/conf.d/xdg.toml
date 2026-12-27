@@ -5,3 +5,5 @@ STARSHIP_CONFIG = "{{ xdg_config_home }}/starship/starship.toml"
 INPUTRC = "{{ xdg_config_home }}/readline/inputrc"
 # https://code.claude.com/docs/en/settings#environment-variables
 CLAUDE_CONFIG_DIR = "{{ xdg_config_home }}/claude"
+# https://docs.oracle.com/en/java/javase/25/docs/specs/jvmti.html#tooloptions
+JAVA_TOOL_OPTIONS = "{{ (get_env(name='JAVA_TOOL_OPTIONS', default='') ~ ' -Djava.io.tmpdir=' ~ xdg_cache_home ~ '/java/tmp') | trim }}"
