@@ -373,7 +373,18 @@
                  "tsc" "--lsp" "--stdio"))
   (add-to-list 'eglot-server-programs
                '((mhtml-ts-mode :language-id "html")
-                 "vscode-html-language-server" "--stdio")))
+                 "vscode-html-language-server" "--stdio"))
+
+  ;; Format on save, but only with servers that can format: some, such as
+  ;; ty, cannot, and eglot-format-buffer signals an error there.
+  (defun my/eglot-format-buffer-on-save ()
+    (when (eglot-server-capable :documentFormattingProvider)
+      (eglot-format-buffer)))
+  (add-hook 'eglot-managed-mode-hook
+            (lambda ()
+              (if (eglot-managed-p)
+                  (add-hook 'before-save-hook #'my/eglot-format-buffer-on-save nil t)
+                (remove-hook 'before-save-hook #'my/eglot-format-buffer-on-save t)))))
 
 (use-package server
   :ensure nil
