@@ -331,7 +331,8 @@
   ;; https://github.com/grafana/jsonnet-language-server/issues/306
   :hook (jsonnet-ts-mode . (lambda ()
                              (setq-local eglot-ignored-server-capabilities
-                                         '(:signatureHelpProvider))))
+                                         (cons :signatureHelpProvider
+                                               eglot-ignored-server-capabilities))))
   :defer t
   :config
   (unless (treesit-language-available-p 'jsonnet)
@@ -348,6 +349,10 @@
   :custom
   (eglot-autoshutdown t)
   (eglot-events-buffer-config '(:size 0))
+  ;; Semantic tokens from the server repaint what tree-sitter colors, and
+  ;; Eglot maps them to faces coarsely (e.g. package names get the keyword
+  ;; face). Keep tree-sitter highlighting only.
+  (eglot-ignored-server-capabilities '(:semanticTokensProvider))
   :bind (:map eglot-mode-map
               ("C-c l r" . eglot-rename)
               ("C-c l a" . eglot-code-actions)
