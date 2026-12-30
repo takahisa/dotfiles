@@ -312,6 +312,13 @@
   :ensure nil
   :mode "\\.\\(?:md\\|markdown\\)\\'")
 
+(use-package go-ts-mode
+  :ensure nil
+  ;; gofmt indents with one tab per level, so match the offset to tab-width.
+  ;; The default of 8 inserts two tabs per level when tab-width is 4.
+  :custom
+  (go-ts-mode-indent-offset 4))
+
 (use-package js
   :ensure nil
   :mode ("\\.[cm]js\\'" . js-ts-mode))
