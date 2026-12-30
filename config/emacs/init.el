@@ -356,7 +356,9 @@
   :bind (:map eglot-mode-map
               ("C-c l r" . eglot-rename)
               ("C-c l a" . eglot-code-actions)
-              ("C-c l f" . eglot-format-buffer))
+              ("C-c l f" . eglot-format-buffer)
+              ("C-c l t" . eglot-find-typeDefinition)
+              ("C-c l i" . eglot-find-implementation))
   :config
   ;; Use ty for Python. add-to-list puts this entry first, so Eglot uses it
   ;; even when another server such as basedpyright is installed.
